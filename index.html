@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nearby Places Finder</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">Google Maps API demo</span>
+          <h1>Find nearby places with a fast, polished search experience.</h1>
+          <p>
+            Search for restaurants, cafes, ATMs, hospitals, and more. Use your
+            current location or enter a place manually, then review results in a
+            clean card layout.
+          </p>
+          <div class="hero-actions">
+            <button class="primary" id="useLocationBtn" type="button">Use current location</button>
+            <a class="secondary" href="#results">View results</a>
+          </div>
+        </div>
+
+        <aside class="hero-panel">
+          <div class="stat-card">
+            <span class="stat-label">Live search</span>
+            <strong>Nearby Places Finder</strong>
+            <p>Frontend ready for backend/API integration.</p>
+          </div>
+          <div class="stat-row">
+            <div>
+              <span>Quick filters</span>
+              <strong>Cafe, ATM, Hospital</strong>
+            </div>
+            <div>
+              <span>Map state</span>
+              <strong>Ready</strong>
+            </div>
+          </div>
+        </aside>
+      </header>
+
+      <main class="content-grid">
+        <section class="search-card">
+          <div class="section-heading">
+            <h2>Search nearby places</h2>
+            <p>Pick a category, enter a location, and start the search.</p>
+          </div>
+
+          <form id="searchForm" class="search-form">
+            <label>
+              Place type
+              <input id="placeType" name="placeType" type="text" placeholder="restaurants, cafes, ATMs" value="cafe" required />
+            </label>
+
+            <label>
+              Location
+              <input id="locationInput" name="location" type="text" placeholder="Bandung, Jakarta, or your address" required />
+            </label>
+
+            <div class="button-row">
+              <button class="primary" type="submit">Search places</button>
+              <button class="ghost" id="clearBtn" type="button">Clear</button>
+            </div>
+          </form>
+
+          <div class="quick-filters" aria-label="Quick search filters">
+            <button type="button" data-place="restaurant">Restaurants</button>
+            <button type="button" data-place="cafe">Cafes</button>
+            <button type="button" data-place="atm">ATMs</button>
+            <button type="button" data-place="hospital">Hospitals</button>
+          </div>
+
+          <div id="statusMessage" class="status">Ready to search.</div>
+        </section>
+
+        <section class="map-card" aria-labelledby="mapHeading">
+          <div class="section-heading compact">
+            <h2 id="mapHeading">Map preview</h2>
+            <p>Replace this with Google Maps once the API key is connected.</p>
+          </div>
+          <div class="map-frame" id="mapFrame">
+            <div class="map-grid"></div>
+            <div class="map-pin pin-a"></div>
+            <div class="map-pin pin-b"></div>
+            <div class="map-pin pin-c"></div>
+            <div class="map-caption">
+              <strong>Map canvas</strong>
+              <span>Waiting for search results</span>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <section id="results" class="results-card">
+        <div class="section-heading compact">
+          <h2>Results</h2>
+          <p>Search results appear here as cards with ratings, addresses, and distance.</p>
+        </div>
+
+        <div class="results-toolbar">
+          <span id="resultCount">0 places found</span>
+          <span id="activeQuery">No query yet</span>
+        </div>
+
+        <div id="resultsList" class="results-list">
+          <article class="empty-state">
+            <h3>No results yet</h3>
+            <p>Run a search to see sample place cards. If the backend is ready, the frontend will use it automatically.</p>
+          </article>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
